@@ -46,6 +46,49 @@ for(let livre of livresDispo){
     }
 }
 
+let frank = false;
+for(let livre of livresDispo){
+    if(livre.auteur === "Frank Herbert"){
+        frank = true;
+    }
+    else{
+        continue;
+    }
+}
+if(frank = true){
+    console.log("Livres trouvés : Dune, Le messie de Dune");
+}else{
+    console.log("Aucun livre de Frank Herbert trouvé.");
+}
 
+// Partie 4
 
+function afficherCatalogue(livres){
 
+    livres.sort((a, b) => a.annee - b.annee);
+    console.log("=== Catalogue des livres ===")
+
+    const catalogue = livres.map(livre => {
+        const dispo = livre.disponible ? "Disponible" : "Non disponible";
+        return `=> ${livre.titre} (${livre.auteur}, ${livre.annee}) - ${dispo}`;
+    });
+
+    console.log(catalogue.join('\n'));
+}
+
+afficherCatalogue(livres);
+
+//Partie 5
+
+function rechercherLivre(){
+
+    let auteurRecherche = prompt("Entrez le nom de l'auteur");
+
+    let livreTrouve = livres.filter(livre =>livre.auteur === auteurRecherche);
+    if(livreTrouve.length > 0){
+        alert("Livres trouvés : \n" + livreTrouve.map(livre => livre.titre).join('\n'));
+    } else {
+       alert(`Aucun livre de ${auteurRecherche} trouvé.`);
+    }
+
+}
